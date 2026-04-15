@@ -1,0 +1,16 @@
+{
+  "name": "product-maturity-framework",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:migrate:local": "wrangler d1 migrations apply product-maturity-framework --local",
+    "db:migrate:remote": "wrangler d1 migrations apply product-maturity-framework --remote",
+    "seed:demo": "node scripts/seed-demo-data.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.11.1"
+  }
+}

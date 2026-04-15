@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Maturity Framework</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main id="auth-screen" class="auth-shell hidden">
+      <section class="auth-card">
+        <p class="eyebrow">Admin access</p>
+        <h1>Product Maturity Framework</h1>
+        <p class="auth-copy">
+          Enter the admin token configured in Cloudflare, or reach this page through Cloudflare Access, to open the central dashboard and manage invite links.
+        </p>
+
+        <form id="admin-login-form" class="auth-form">
+          <label class="field">
+            <span>Admin token</span>
+            <input
+              id="admin-token-input"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Paste the token from wrangler secret"
+              required
+            />
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="primary-button">Open dashboard</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <div id="public-screen" class="app-shell hidden">
+      <aside class="sidebar">
+        <div class="brand-block">
+          <p class="eyebrow">Team questionnaire</p>
+          <h1>Product Maturity Framework</h1>
+          <p class="brand-copy" id="public-summary">
+            Complete this questionnaire once for the linked team and quarter. Your answers will be saved centrally for comparison and reporting.
+          </p>
+        </div>
+
+        <div class="sidebar-card">
+          <p class="sidebar-label">Framework dimensions</p>
+          <ul class="plain-list" id="public-dimension-list"></ul>
+        </div>
+
+        <div class="sidebar-card public-sidebar-note">
+          <p class="sidebar-label">Assessment period</p>
+          <h3 id="public-period">-</h3>
+          <p class="brand-copy">Use the scoring scale from 1 to 5 for each PMF question.</p>
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Questionnaire</p>
+            <h2 id="public-title">Quarterly product maturity assessment</h2>
+          </div>
+        </header>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="panel-label">Assessment context</p>
+              <h3>Team and submission details</h3>
+            </div>
+          </div>
+          <div class="public-meta-grid">
+            <div class="meta-chip">
+              <span>Team</span>
+              <strong id="public-team-name">To be provided in the form</strong>
+            </div>
+            <div class="meta-chip">
+              <span>Cluster</span>
+              <strong id="public-team-cluster">To be provided in the form</strong>
+            </div>
+            <div class="meta-chip">
+              <span>Owner</span>
+              <strong id="public-team-owner">Optional</strong>
+            </div>
+          </div>
+          <p id="public-note" class="public-note hidden"></p>
+        </section>
+
+        <section id="public-form-wrap" class="panel hidden">
+          <form id="public-assessment-form" class="assessment-form">
+            <div id="public-team-fields" class="form-grid public-grid hidden">
+              <label class="field">
+                <span>Team name</span>
+                <input id="public-team-name-input" type="text" placeholder="Payments" />
+              </label>
+              <label class="field">
+                <span>Cluster</span>
+                <input id="public-team-cluster-input" type="text" placeholder="Platform" />
+              </label>
+              <label class="field">
+                <span>Team owner</span>
+                <input id="public-team-owner-input" type="text" placeholder="Optional" />
+              </label>
+            </div>
+
+            <div id="public-submitter-fields" class="form-grid public-grid">
+              <label class="field">
+                <span>Your name</span>
+                <input id="public-submitter-name" type="text" required placeholder="Jane PM" />
+              </label>
+              <label class="field">
+                <span>Your email</span>
+                <input id="public-submitter-email" type="email" placeholder="jane@example.com" />
+              </label>
+            </div>
+
+            <div id="public-locked-submitter" class="note-card hidden">
+              <p class="panel-label">Respondent</p>
+              <h4 id="public-locked-submitter-name">-</h4>
+              <p id="public-locked-submitter-email" class="public-copy"></p>
+            </div>
+
+            <div id="public-sections" class="assessment-sections"></div>
+
+            <label class="field">
+              <span>Context or notes</span>
+              <textarea
+                id="public-notes"
+                rows="4"
+                placeholder="Optional assumptions, caveats, or detail behind your scoring."
+              ></textarea>
+            </label>
+
+            <div class="form-actions">
+              <button id="public-submit-button" type="submit" class="primary-button">Submit assessment</button>
+            </div>
+          </form>
+        </section>
+
+        <section id="public-status-card" class="panel status-card hidden">
+          <p class="eyebrow">Assessment status</p>
+          <h2 id="public-status-title">Loading...</h2>
+          <p id="public-status-body" class="public-copy"></p>
+        </section>
+
+        <section id="public-thanks-card" class="panel hidden">
+          <p class="eyebrow">Submitted</p>
+          <h2>Assessment received</h2>
+          <p class="public-copy">
+            Your submission has been saved to the central dashboard. You can close this page now.
+          </p>
+          <div class="public-meta-grid">
+            <div class="meta-chip">
+              <span>Overall score</span>
+              <strong id="public-thanks-score">-</strong>
+            </div>
+            <div class="meta-chip">
+              <span>Maturity band</span>
+              <strong id="public-thanks-band">-</strong>
+            </div>
+          </div>
+          <p id="public-thanks-action" class="public-note"></p>
+        </section>
+      </main>
+    </div>
+
+    <div id="admin-screen" class="app-shell hidden">
+      <aside class="sidebar">
+        <div class="brand-block">
+          <p class="eyebrow">Central assessment hub</p>
+          <h1>Product Maturity Framework</h1>
+          <p class="brand-copy">
+            Generate invite links for PMs, collect team submissions centrally, and compare maturity trends across the organisation.
+          </p>
+        </div>
+
+        <nav class="nav-list" aria-label="Primary">
+          <button class="nav-link active" data-view="dashboard">Dashboard</button>
+          <button class="nav-link" data-view="invites">Invites</button>
+          <button class="nav-link" data-view="compare">Compare</button>
+          <button class="nav-link" data-view="history">History</button>
+          <button class="nav-link" data-view="teams">Teams</button>
+        </nav>
+
+        <div class="sidebar-card">
+          <p class="sidebar-label">Framework dimensions</p>
+          <ul class="plain-list" id="dimension-list"></ul>
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" id="view-eyebrow">Overview</p>
+            <h2 id="view-title">Dashboard</h2>
+          </div>
+          <div class="topbar-actions">
+            <button class="ghost-button" id="export-csv-button">Export CSV</button>
+            <button class="ghost-button" id="export-json-button">Export JSON</button>
+            <button class="ghost-button" id="sign-out-button">Sign out</button>
+          </div>
+        </header>
+
+        <section class="view active" id="view-dashboard">
+          <div class="hero-grid">
+            <article class="hero-card">
+              <p class="section-tag">Assessment operations</p>
+              <h3>Distribute a quarter, then watch the results land in one place</h3>
+              <p>
+                Create invite links for each team, send them to PMs, and use the shared dashboard to compare maturity across time and clusters.
+              </p>
+              <div class="hero-actions">
+                <button class="primary-button" data-view-target="invites">Manage invites</button>
+                <button class="ghost-button" data-view-target="compare">Open compare view</button>
+              </div>
+            </article>
+
+            <article class="stats-card">
+              <div class="stat-row">
+                <span>Total teams</span>
+                <strong id="stat-team-count">0</strong>
+              </div>
+              <div class="stat-row">
+                <span>Assessments received</span>
+                <strong id="stat-assessment-count">0</strong>
+              </div>
+              <div class="stat-row">
+                <span>Open invites</span>
+                <strong id="stat-open-invites">0</strong>
+              </div>
+              <div class="stat-row">
+                <span>Latest quarter</span>
+                <strong id="stat-latest-period">-</strong>
+              </div>
+            </article>
+          </div>
+
+          <div class="panel-grid">
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="panel-label">Recent submissions</p>
+                  <h3>Latest saved assessments</h3>
+                </div>
+              </div>
+              <div id="recent-assessments" class="stack-list"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="panel-label">Cluster snapshot</p>
+                  <h3>Latest submitted teams</h3>
+                </div>
+                <label class="field dashboard-filter">
+                  <span>Cluster</span>
+                  <select id="dashboard-cluster-filter"></select>
+                </label>
+              </div>
+              <div id="dashboard-chart-state" class="empty-state">
+                Submit an assessment to render the first radar chart.
+              </div>
+              <div id="dashboard-chart-wrap" class="chart-card hidden">
+                <div class="chart-card-header">
+                  <div>
+                    <p class="panel-label" id="dashboard-chart-team"></p>
+                    <h4 id="dashboard-chart-period"></h4>
+                  </div>
+                  <div id="dashboard-interpretation" class="note-card compact-note"></div>
+                </div>
+                <div class="chart-layout chart-layout-dashboard">
+                  <svg id="dashboard-radar" class="radar-svg" viewBox="0 0 500 440"></svg>
+                </div>
+              </div>
+            </article>
+          </div>
+
+        </section>
+
+        <section class="view" id="view-invites">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="panel-label">Distribution</p>
+                <h3>Create and send invite links</h3>
+              </div>
+            </div>
+
+            <div class="invite-toolbar">
+              <label class="field">
+                <span>Year</span>
+                <input id="invite-year" type="number" min="2024" max="2100" />
+              </label>
+              <label class="field">
+                <span>Quarter</span>
+                <select id="invite-quarter">
+                  <option value="Q1">Q1</option>
+                  <option value="Q2">Q2</option>
+                  <option value="Q3">Q3</option>
+                  <option value="Q4">Q4</option>
+                </select>
+              </label>
+              <div class="toolbar-spacer"></div>
+              <div class="action-with-help">
+                <button id="generate-open-link" type="button" class="ghost-button">
+                  Generate self-serve link
+                </button>
+                <button
+                  class="help-button"
+                  type="button"
+                  data-help-title="Self-serve link"
+                  data-help-body="Creates one link for the selected quarter. Send it when the team is not set up yet; the PM enters the team details and then answers the PMF questions."
+                  aria-label="Explain self-serve links"
+                >
+                  ?
+                </button>
+              </div>
+              <div class="action-with-help">
+                <button id="generate-cycle-links" type="button" class="primary-button">
+                  Generate links for existing teams
+                </button>
+                <button
+                  class="help-button"
+                  type="button"
+                  data-help-title="Links for existing teams"
+                  data-help-body="Creates links only for teams that already exist and do not yet have a submitted assessment for the selected quarter. It does not replace submitted results."
+                  aria-label="Explain existing team links"
+                >
+                  ?
+                </button>
+              </div>
+            </div>
+
+            <div class="note-card roomy-note">
+              <p class="panel-label">How to use</p>
+              <p class="public-copy">
+                Pick a quarter, create the right type of link, then copy the link into email, Slack, or your internal PM workflow.
+              </p>
+            </div>
+
+            <div id="invite-list" class="stack-list roomy-list"></div>
+          </div>
+        </section>
+
+        <section class="view" id="view-compare">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="panel-label">Overlay analysis</p>
+                <h3>Compare teams and quarters</h3>
+              </div>
+            </div>
+
+            <div class="compare-controls">
+              <label class="field">
+                <span>Cluster</span>
+                <select id="compare-cluster"></select>
+              </label>
+              <label class="field">
+                <span>Compare mode</span>
+                <select id="compare-mode">
+                  <option value="team-over-time">One team across time</option>
+                  <option value="teams-in-period">Multiple teams in one period</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Team</span>
+                <select id="compare-team"></select>
+              </label>
+              <label class="field">
+                <span>Year</span>
+                <select id="compare-year"></select>
+              </label>
+              <label class="field">
+                <span>Quarter</span>
+                <select id="compare-quarter">
+                  <option value="">All quarters</option>
+                  <option value="Q1">Q1</option>
+                  <option value="Q2">Q2</option>
+                  <option value="Q3">Q3</option>
+                  <option value="Q4">Q4</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="compare-layout">
+              <div class="compare-series-panel">
+                <p class="panel-label">Selectable series</p>
+                <div id="compare-series-list" class="series-list"></div>
+              </div>
+              <div class="compare-chart-panel">
+                <div id="compare-empty" class="empty-state">
+                  Select at least one submitted assessment to compare.
+                </div>
+                <div id="compare-chart-wrap" class="hidden">
+                  <svg id="compare-radar" class="radar-svg" viewBox="0 0 520 420"></svg>
+                  <div id="compare-legend" class="legend-list"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-history">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="panel-label">Saved records</p>
+                <h3>Assessment history</h3>
+              </div>
+            </div>
+
+            <div class="history-filters">
+              <label class="field">
+                <span>Filter by cluster</span>
+                <select id="history-cluster-filter"></select>
+              </label>
+              <label class="field">
+                <span>Filter by team</span>
+                <select id="history-team-filter"></select>
+              </label>
+              <label class="field">
+                <span>Filter by year</span>
+                <select id="history-year-filter"></select>
+              </label>
+            </div>
+
+            <div id="history-list" class="stack-list"></div>
+          </div>
+        </section>
+
+        <section class="view" id="view-teams">
+          <div class="settings-grid">
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="panel-label">Teams</p>
+                  <h3>Manage product teams</h3>
+                </div>
+              </div>
+
+              <form id="team-form" class="team-form">
+                <div class="form-grid compact">
+                  <label class="field">
+                    <span>Team name</span>
+                    <input id="team-name" type="text" placeholder="Integration Team" required />
+                  </label>
+                  <label class="field">
+                    <span>Cluster</span>
+                    <input id="team-cluster" type="text" placeholder="Platform" required />
+                  </label>
+                  <label class="field">
+                    <span>Owner</span>
+                    <input id="team-owner" type="text" placeholder="Optional" />
+                  </label>
+                </div>
+                <label class="field">
+                  <span>Notes</span>
+                  <textarea id="team-notes" rows="3" placeholder="Optional context"></textarea>
+                </label>
+                <div class="form-actions">
+                  <button type="submit" class="primary-button" id="team-submit-button">Add team</button>
+                  <button type="button" class="ghost-button hidden" id="team-cancel-button">Cancel</button>
+                </div>
+              </form>
+
+              <div id="team-list" class="stack-list settings-list"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="panel-label">Operating notes</p>
+                  <h3>Shared deployment model</h3>
+                </div>
+              </div>
+
+              <div class="note-card roomy-note">
+                <p class="panel-label">Current behavior</p>
+                <ul class="plain-list">
+                  <li>PMs use invite links and submit into a shared D1 database.</li>
+                  <li>The admin dashboard is protected with the configured admin token.</li>
+                  <li>Export JSON regularly if you want an extra backup outside Cloudflare.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <template id="history-item-template">
+      <article class="history-item">
+        <div class="history-item-main">
+          <p class="history-meta"></p>
+          <h4 class="history-title"></h4>
+          <div class="mini-score-row"></div>
+        </div>
+        <div class="history-actions">
+          <button class="ghost-button history-view-button">View</button>
+          <button class="ghost-button danger history-delete-button">Delete</button>
+        </div>
+      </article>
+    </template>
+
+    <div
+      id="help-modal"
+      class="modal-overlay hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="help-modal-title"
+    >
+      <section class="modal-card">
+        <div class="modal-header">
+          <div>
+            <p class="panel-label">Invite action</p>
+            <h3 id="help-modal-title"></h3>
+          </div>
+          <button id="help-modal-close" class="ghost-button" type="button">Close</button>
+        </div>
+        <p id="help-modal-body" class="public-copy"></p>
+        <div class="form-actions">
+          <button id="help-modal-ok" class="primary-button" type="button">Got it</button>
+        </div>
+      </section>
+    </div>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>

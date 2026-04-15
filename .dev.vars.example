@@ -1,0 +1,3 @@
+ADMIN_TOKEN=replace-with-a-long-random-admin-token
+INVITE_SECRET=replace-with-a-long-random-invite-secret
+ADMIN_EMAILS=pm-owner@example.com,backup-owner@example.com
