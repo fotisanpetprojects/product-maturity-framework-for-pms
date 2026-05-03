@@ -47,6 +47,26 @@ The app is designed for a practical internal workflow:
 | Auth | Shared admin token locally, optional Cloudflare Access email allowlist in production. |
 | Cost | Built around Cloudflare Workers, static assets, D1, and Access free-tier usage. |
 
+## Product Screens
+
+### Dashboard Overview
+
+The admin dashboard gives one central view of quarterly activity, latest submissions, and current maturity signals across teams and clusters.
+
+![Product Maturity Framework dashboard overview](public/screenshots/dashboard-overview.png)
+
+### Invite Distribution
+
+Invite management is built around a lightweight internal workflow: pick a quarter, generate self-serve or team-specific links, then copy, regenerate, or revoke them as needed.
+
+![Product Maturity Framework invite management](public/screenshots/invite-management.png)
+
+### Compare View
+
+The compare screen helps PMs look at team maturity across quarters or compare multiple teams side by side using the shared radar model.
+
+![Product Maturity Framework compare view](public/screenshots/compare-view.png)
+
 ## Architecture
 
 ```mermaid
